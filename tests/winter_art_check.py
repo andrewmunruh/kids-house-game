@@ -25,8 +25,8 @@ def fail(msg):
 
 man = json.load(open(os.path.join(ROOT, 'assets/items/manifest.json')))
 items = [e for e in man if e.get('type') == 'item' and str(e.get('slug', '')).startswith('wc-')]
-if len(items) != 59:
-    fail(f'expected 59 winter items, found {len(items)}')
+if len(items) != 66:
+    fail(f'expected 66 winter items, found {len(items)}')
 
 for e in items:
     slug = e['slug']
