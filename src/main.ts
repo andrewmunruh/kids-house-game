@@ -1511,6 +1511,7 @@ function renderItems(s: GameState) {
     el.dataset.kind = it.kind;
     if (it.art) paintFrameEl(el, it.art, it.frame ?? 0);
     el.classList.toggle('is-light', isLightKind(it.kind, !!def.light));
+    el.classList.toggle('is-twinkle', it.kind === 'pack:wc-holiday-tree' || it.kind === 'pack:wc-twinkle-string');
     const box = placedBox(def, drawnScale(it));
     placeEl(el, it.x, drawY(def, it.y), box.w, box.h);
     const iz = 1000 + it.z;
