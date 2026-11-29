@@ -1451,3 +1451,45 @@ body.view-street .artFab, body.view-street #bin { display: none !important; }
 #artRetryNote .artRetryNoteOk { border: 3px solid var(--ink); background: #fff3b0; color: var(--ink);
   font-weight: 800; font-size: 15px; border-radius: 14px; min-height: 40px; padding: 0 14px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { #artRetryNote { transition: none; } }
+
+/* Always-on holiday twinkle for the decorated tree and Twinkle Light String.
+   Overlay only — pack art is untouched. No powerable `on` flag. */
+.item.is-twinkle > .inner { position: relative; }
+.item.is-twinkle > .inner::after {
+  content: "";
+  position: absolute;
+  inset: 6% 10% 10% 10%;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(circle, #fffce8 0 1.6px, transparent 2.3px),
+    radial-gradient(circle, #ffe066 0 1.3px, transparent 2.1px),
+    radial-gradient(circle, #fff 0 1.1px, transparent 1.8px),
+    radial-gradient(circle, #ffd166 0 1.4px, transparent 2.2px),
+    radial-gradient(circle, #fff7c2 0 1.2px, transparent 2px),
+    radial-gradient(circle, #fff 0 1px, transparent 1.7px),
+    radial-gradient(circle, #ffe9a0 0 1.5px, transparent 2.3px),
+    radial-gradient(circle, #fff 0 1.2px, transparent 1.9px);
+  background-repeat: no-repeat;
+  background-size: 12px 12px, 10px 10px, 8px 8px, 11px 11px, 9px 9px, 7px 7px, 12px 12px, 8px 8px;
+  background-position:
+    18% 22%, 72% 16%, 50% 38%, 30% 58%, 80% 48%, 62% 72%, 12% 70%, 88% 28%;
+  mix-blend-mode: screen;
+  animation: holidayTwinkle 1.8s ease-in-out infinite;
+  opacity: .9;
+}
+.item.is-twinkle[data-kind="pack:wc-twinkle-string"] > .inner::after {
+  inset: 10% 4% 20% 4%;
+  background-position:
+    8% 40%, 22% 55%, 36% 35%, 50% 60%, 64% 30%, 78% 55%, 90% 40%, 44% 20%;
+}
+@keyframes holidayTwinkle {
+  0%, 100% { opacity: .35; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item.is-twinkle > .inner::after {
+    animation: none;
+    opacity: .55;
+  }
+}
