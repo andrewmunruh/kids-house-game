@@ -105,7 +105,7 @@ check('the surprise banner keeps the only hop keyframes', (css.match(/@keyframes
 const wiggleCss = juice + '\n' + mailCss;
 check('item wiggle animation is defined once', (wiggleCss.match(/\.item\.wiggle[^{]*\{/g) || []).length === 1 && (wiggleCss.match(/@keyframes\s+(?:itemWiggle|mailWiggle)\b/g) || []).length === 1);
 check('pets bounce with their own names', /@keyframes\s+petHop\b/.test(css) && /@keyframes\s+petSpin\b/.test(css) && /animation:\s*petHop\b/.test(css));
-check('reduced motion is honoured in CSS', /prefers-reduced-motion:\s*reduce/.test(juice) && /animation-duration:\s*0\.01ms/.test(juice));
+check('reduced motion is honoured in CSS', /prefers-reduced-motion:\s*reduce/.test(juice) && /animation-duration:\s*0\.01ms/.test(juice) && /transition:\s*none\s*!important/.test(juice) && !/transition-duration:\s*0\.01ms/.test(juice));
 check('vite builds for safari 16', /target:\s*'safari16'/.test(vite) && /cssTarget:\s*'safari16'/.test(vite));
 check('new css avoids nesting, color-mix, view transitions, and :has()', !/color-mix\(|view-transition|:has\(/.test(juice + sceneryCss + skyCss) && !/(^|[^\w-])&(?=[\s.:#[,{])/.test(juice + sceneryCss + skyCss));
 check('night colours live in their own variables', /--sky-opacity:/.test(skyCss) && /--sky-tint:/.test(skyCss) && /--sky-glow:/.test(skyCss));
